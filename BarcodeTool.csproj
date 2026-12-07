@@ -1,0 +1,78 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net6.0-windows</TargetFramework>
+    <Nullable>disable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <RootNamespace>BarcodeTool</RootNamespace>
+    <AssemblyName>BarcodeTool</AssemblyName>
+    <Version>1.0.0.0</Version>
+    <Company>BarcodeTool</Company>
+    <Product>BarcodeTool</Product>
+    <Platforms>AnyCPU</Platforms>
+
+    <!-- 单文件发布：dotnet publish 时所有依赖打包进一个 exe -->
+    <PublishSingleFile>true</PublishSingleFile>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <!-- 依赖框架模式（体积小，目标机器需安装 .NET 6 运行时）；
+         若需完全独立运行（无需安装运行时，exe 约 100MB），将 SelfContained 改为 true -->
+    <SelfContained>false</SelfContained>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <DebugType>embedded</DebugType>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <PackageIcon>qrcode_scan_icon_136286.png</PackageIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ZXing.Net" Version="0.16.11" />
+    <PackageReference Include="ZXing.Net.Bindings.Windows.Compatibility" Version="0.16.11" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="frmScreenCapture.Designer.cs">
+      <DependentUpon>frmScreenCapture.cs</DependentUpon>
+    </Compile>
+    <Compile Update="frmBarcodeTool.Designer.cs">
+      <DependentUpon>frmBarcodeTool.cs</DependentUpon>
+    </Compile>
+    <Compile Update="frmMultiResultPicker.Designer.cs">
+      <DependentUpon>frmMultiResultPicker.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Properties\Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="frmScreenCapture.resx">
+      <DependentUpon>frmScreenCapture.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Update="frmBarcodeTool.resx">
+      <DependentUpon>frmBarcodeTool.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Update="frmMultiResultPicker.resx">
+      <DependentUpon>frmMultiResultPicker.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="qrcode_scan_icon_136286.ico">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+    <None Update="qrcode_scan_icon_136286.png">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+  </ItemGroup>
+
+</Project>
